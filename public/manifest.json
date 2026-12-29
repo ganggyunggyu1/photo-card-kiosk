@@ -1,0 +1,17 @@
+{
+  "name": "포토카드 키오스크",
+  "short_name": "PhotoCard",
+  "description": "포토카드 발급 키오스크",
+  "start_url": "/?kiosk=1",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fffaf0",
+  "theme_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/card.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

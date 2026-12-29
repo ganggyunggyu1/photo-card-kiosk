@@ -64,14 +64,37 @@ sequenceDiagram
 
 ## 설치한 모습
 
-태블릿과 ESP32 보드, 릴레이, 카드 배출기를 함께 써요. 태블릿의 Chrome에서 관리자 모드로 들어가 `PhotoCard` 배출기를 블루투스로 연결하면 준비가 끝나요. 보드의 GPIO 4가 릴레이를 켜고, 릴레이가 배출기를 움직여요.
+태블릿과 ESP32 보드, 릴레이, 카드 배출기를 함께 써요. 태블릿의 Chrome에서 관리자 모드로 들어가 `PhotoCard-Demo` 배출기를 블루투스로 연결하면 준비가 끝나요. 보드의 GPIO 4가 릴레이를 켜고, 릴레이가 배출기를 움직여요.
 
 기기마다 정한 키가 맞는 요청만 쿠폰을 확인할 수 있어요. 이 키는 화면 코드에 넣지 않고 기기 쪽 프록시에서 붙여요.
 
+## 켜는 법
+
+Node.js 20 이상과 MongoDB가 필요해요.
+
+```sh
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+- 보드와 쿠폰이 없어도 [localhost:3000/demo](http://localhost:3000/demo)에서 배출 과정을 볼 수 있어요.
+- 쿠폰은 MongoDB의 `coupons` 컬렉션에 넣어요. 예: `db.coupons.insertOne({ no: 1, couponNumber: "TEST0001", isUsed: false })`
+- 운영할 때는 `KIOSK_DEVICE_KEY`를 채워요. 비워 두면 기기 확인을 건너뛰어요.
+- 보드에는 `esp32` 폴더에서 `pio run -t upload`로 프로그램을 올려요. GPIO 4에 릴레이를 이어요.
+- 블루투스 번호는 보드와 화면에 같은 값을 새로 만들어 넣어요. `uuidgen`으로 두 개를 만들어 `esp32/src/main.cpp`와 `src/features/esp-connection/hooks/useESP32.ts`의 UUID를 바꿔요.
+- 태블릿에서 카메라와 블루투스를 쓰려면 HTTPS가 필요해요. `npm run dev:https`로 켜고, `.env.local`의 `DEV_ORIGINS`에 태블릿이 여는 주소의 호스트를 적어요.
+
 ## 시험
 
-자동 시험 3건으로 아래를 확인해요.
+```sh
+npm test
+npm run typecheck
+```
+
+자동 시험 4건으로 아래를 확인해요.
 
 - 연결 전에는 쿠폰을 확인하지 않고, 도중에 끊기면 배출 실패를 알려요.
 - 유효한 쿠폰에만 배출 명령을 한 번 보내요.
+- 손에 들고 있는 쿠폰은 치울 때까지 다시 읽지 않아요.
 - 기기 인증은 데이터베이스 연결보다 먼저 해요.

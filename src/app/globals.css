@@ -1,0 +1,45 @@
+@import "tailwindcss" source(none);
+@source "../widgets/kiosk";
+@import "./scanner.css";
+
+:root { --paper:#fffaf0; --ink:#123b34; --accent:#ff803d; }
+body { background:var(--paper); color:var(--ink); font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; word-break:keep-all; }
+button,a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; cursor:pointer; font-weight:700; }
+button:disabled { cursor:wait; }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.shell { width:min(90%,1376px); margin:auto; min-height:100svh; display:flex; flex-direction:column; }
+header,footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:clamp(16px,3vh,36px) 0; }
+header { border-bottom:1px solid; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:850; letter-spacing:-.05em; }
+header a,main>a { text-decoration:underline; text-underline-offset:6px; }
+.admin { margin-left:auto; }
+.admin button, .message button { background:var(--accent); padding:10px 20px; border-radius:6px; color:var(--ink); }
+footer { border-top:1px solid; font-weight:650; }
+footer span,.ticket span { font: bold 13px monospace; letter-spacing:.14em; }
+section { flex:1; display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:4vw; padding:36px 0; }
+h1 { font-weight:850; font-size:clamp(32px,4.35vw,68px); line-height:1.21; letter-spacing:-.063em; }
+.intro>p { margin-top:26px; font-size:clamp(17px,1.52vw,24px); letter-spacing:-.035em; }
+.panel { margin-top:28px; }
+h2 { font-size:20px; font-weight:700; }
+.choices { display:flex; gap:10px; margin:12px 0 20px; }
+.choices button { flex:1; flex-direction:column; gap:10px; border:1px solid; padding:14px 0; border-radius:6px; }
+.choices button:hover,.choices [aria-pressed=true] { background:var(--accent); }
+dl>div { display:flex; gap:24px; border-top:1px solid #123b3455; padding:9px 0; }
+dt { font-weight:800; flex:none; }
+@media(max-width:860px) {
+  .shell { max-width:600px; }
+  section { grid-template-columns:1fr; align-content:center; gap:30px; padding:26px 0; }
+  h1 { font-size:clamp(30px,8.6vw,48px); }
+  .intro>p { margin-top:14px; font-size:16px; }
+  .brand { font-size:19px; gap:8px; }
+  .brand img { width:38px; }
+  footer,footer span { font-size:13px; }
+  .admin { order:3; width:100%; }
+  .demo section { gap:16px; padding:20px 0; }
+  .demo h1 { font-size:clamp(28px,7.6vw,40px); }
+  .panel { margin-top:14px; }
+  h2 { font-size:17px; }
+  .choices { margin:8px 0 12px; gap:6px; }
+  .choices button { font-size:15px; padding:9px 0; gap:6px; }
+  dl>div { padding:5px 0; font-size:15px; gap:14px; }
+}
