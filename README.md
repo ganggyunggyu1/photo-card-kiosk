@@ -80,7 +80,7 @@ npm run dev
 
 - 보드와 쿠폰이 없어도 [localhost:3000/demo](http://localhost:3000/demo)에서 배출 과정을 볼 수 있어요.
 - 쿠폰은 MongoDB의 `coupons` 컬렉션에 넣어요. 예: `db.coupons.insertOne({ no: 1, couponNumber: "TEST0001", isUsed: false })`
-- 운영할 때는 `KIOSK_DEVICE_KEY`를 채워요. 비워 두면 기기 확인을 건너뛰어요.
+- 처음에는 `KIOSK_DEVICE_KEY`를 비워 두세요. 채우면 `x-kiosk-key` 헤더의 값이 같은 요청만 받아요. 화면은 이 헤더를 보내지 않으니, 태블릿과 서버 사이에 헤더를 붙여 주는 프록시를 먼저 둬야 해요. 프록시는 이 저장소에 없어요.
 - 보드에는 `esp32` 폴더에서 `pio run -t upload`로 프로그램을 올려요. GPIO 4에 릴레이를 이어요.
 - 블루투스 번호는 보드와 화면에 같은 값을 새로 만들어 넣어요. `uuidgen`으로 두 개를 만들어 `esp32/src/main.cpp`와 `src/features/esp-connection/hooks/useESP32.ts`의 UUID를 바꿔요.
 - 태블릿에서 카메라와 블루투스를 쓰려면 HTTPS가 필요해요. `npm run dev:https`로 켜고, `.env.local`의 `DEV_ORIGINS`에 태블릿이 여는 주소의 호스트를 적어요.
